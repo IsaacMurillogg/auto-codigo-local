@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kodo</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="popup">
+      <header class="header">
+        <p id="status-text" class="pref-label">Conecta tu cuenta para empezar</p>
+        <label id="enabled-switch" class="switch hidden" aria-label="Activar o pausar">
+          <input id="toggle-enabled" type="checkbox" switch role="switch" checked />
+          <span class="slider"></span>
+        </label>
+      </header>
+
+      <section id="otp-section" class="section hidden" aria-label="Último código">
+        <div class="section-header">
+          <span class="section-label">Último código</span>
+          <span id="otp-expiry" class="expiry"></span>
+        </div>
+
+        <div id="otp-empty" class="empty-state">Sin códigos recientes.</div>
+
+        <div id="otp-box" class="otp-box hidden">
+          <div class="otp-display">
+            <span id="otp-source" class="otp-source"></span>
+            <code id="otp-code" class="otp-code"></code>
+          </div>
+          <div class="otp-actions">
+            <button id="btn-copy" type="button" class="btn btn-primary">Copiar</button>
+            <button id="btn-clear" type="button" class="btn btn-danger">Borrar</button>
+          </div>
+          <p id="otp-auto-clear" class="otp-hint"></p>
+        </div>
+      </section>
+
+      <div class="gmail-actions">
+        <button id="btn-gmail-connect" type="button" class="btn btn-gmail hidden">
+          <svg
+            class="gmail-icon"
+            viewBox="0 0 24 24"
+            width="16"
+            height="16"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path
+              fill="#EA4335"
+              d="M5.266 9.765A7.077 7.077 0 0 1 12 4.909c1.69 0 3.218.6 4.418 1.582L19.91 3C17.782 1.145 15.055 0 12 0 7.27 0 3.198 2.698 1.24 6.65l4.026 3.115Z"
+            />
+            <path
+              fill="#34A853"
+              d="M16.04 18.013c-1.09.703-2.474 1.078-4.04 1.078a7.077 7.077 0 0 1-6.723-4.823l-4.04 3.067A11.965 11.965 0 0 0 12 24c2.933 0 5.735-1.043 7.834-3l-3.793-2.987Z"
+            />
+            <path
+              fill="#4A90E2"
+              d="M19.834 21c2.195-2.048 3.62-5.096 3.62-9 0-.71-.109-1.473-.272-2.182H12v4.637h6.436c-.317 1.559-1.17 2.766-2.395 3.558L19.834 21Z"
+            />
+            <path
+              fill="#FBBC05"
+              d="M5.277 14.268A7.12 7.12 0 0 1 4.909 12c0-.782.125-1.533.357-2.235L1.24 6.65A11.934 11.934 0 0 0 0 12c0 1.92.445 3.73 1.237 5.335l4.04-3.067Z"
+            />
+          </svg>
+          <span id="btn-gmail-connect-label">Conectar</span>
+        </button>
+        <button id="btn-gmail-sync" type="button" class="btn btn-secondary btn-full hidden">
+          Buscar código
+        </button>
+      </div>
+
+      <div id="mask-row" class="pref-row hidden">
+        <span class="pref-label">Ocultar códigos</span>
+        <label class="switch" aria-label="Ocultar códigos">
+          <input id="toggle-mask" type="checkbox" switch role="switch" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <section id="site-card" class="section section-divider hidden" aria-label="Este sitio">
+        <span class="section-label">Este sitio</span>
+        <div id="current-site-row" class="site-row hidden">
+          <span id="current-domain" class="domain-name"></span>
+          <button id="btn-toggle-site" type="button" class="btn btn-secondary"></button>
+        </div>
+        <ul id="excluded-list" class="excluded-list"></ul>
+      </section>
+
+      <footer id="account-footer" class="footer hidden">
+        <span id="account-email" class="account-email"></span>
+        <button id="btn-gmail-disconnect" type="button" class="btn-link">Cerrar sesión</button>
+      </footer>
+    </main>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
